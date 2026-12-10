@@ -1,0 +1,221 @@
+[
+ {
+  "id": "re_hot_buyer",
+  "agent": "real_estate",
+  "turns": [
+   "Hi, I'm John Carter and I'm looking to buy a house",
+   "Austin, around South Congress",
+   "about four hundred fifty thousand",
+   "as soon as possible",
+   "yes we're pre-approved",
+   "five one two, five five five, zero one nine eight",
+   "yes that's right"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "hot",
+   "fields": {
+    "name": "John Carter",
+    "intent": "buying",
+    "budget": "$450,000",
+    "phone": "(512) 555-0198",
+    "preapproved": "pre-approved or cash"
+   }
+  }
+ },
+ {
+  "id": "re_seller_correction",
+  "agent": "real_estate",
+  "turns": [
+   "uh Priya",
+   "I want to sell my condo",
+   "Downtown Miami",
+   "maybe 2.5 million",
+   "next few months",
+   "305 555 1234",
+   "no, the timeline is wrong",
+   "just exploring",
+   "yes"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "warm",
+   "fields": {
+    "name": "Priya",
+    "intent": "selling",
+    "price": "$2,500,000",
+    "timeline": "just exploring"
+   }
+  }
+ },
+ {
+  "id": "re_renter_cold",
+  "agent": "real_estate",
+  "turns": [
+   "this is Kevin",
+   "we need an apartment to rent",
+   "Brooklyn",
+   "around 2000 a month",
+   "just browsing honestly",
+   "double two one, five five five, oh one two three",
+   "correct"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "cold",
+   "fields": {
+    "intent": "renting",
+    "budget": "$2,000 per month",
+    "phone": "(221) 555-0123",
+    "timeline": "just exploring"
+   }
+  }
+ },
+ {
+  "id": "re_fix_budget_inline",
+  "agent": "real_estate",
+  "turns": [
+   "Sam",
+   "buy",
+   "Denver",
+   "400k",
+   "this month",
+   "no not yet",
+   "7205550101",
+   "no, the budget is 550k",
+   "yes"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "warm",
+   "fields": {
+    "budget": "$550,000",
+    "preapproved": "not pre-approved yet"
+   }
+  }
+ },
+ {
+  "id": "re_human",
+  "agent": "real_estate",
+  "turns": [
+   "Can I just speak to an agent please"
+  ],
+  "expect": {
+   "action": "transfer"
+  }
+ },
+ {
+  "id": "re_fallback_skip",
+  "agent": "real_estate",
+  "turns": [
+   "Lisa",
+   "buy",
+   "Seattle",
+   "hmm good question",
+   "I really don't know",
+   "asap",
+   "yes",
+   "2065550111",
+   "yes"
+  ],
+  "expect": {
+   "action": "completed",
+   "skipped": [
+    "budget"
+   ]
+  }
+ },
+ {
+  "id": "hs_emergency",
+  "agent": "home_services",
+  "turns": [
+   "My basement is flooding, a pipe burst",
+   "Maria Lopez",
+   "42 Elm Street, Dallas",
+   "two one four 555 7788",
+   "yes"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "emergency",
+   "fields": {
+    "service": "plumbing repair",
+    "emergency": "emergency",
+    "address": "42 Elm Street, Dallas"
+   }
+  }
+ },
+ {
+  "id": "hs_tuneup_booking",
+  "agent": "home_services",
+  "turns": [
+   "I need an AC tune-up",
+   "no, whenever",
+   "Tom",
+   "10 Oak Avenue",
+   "friday works",
+   "2145550000",
+   "correct"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "booked",
+   "fields": {
+    "service": "maintenance tune-up",
+    "slot": "Friday, 8 to 11 AM",
+    "emergency": "not an emergency"
+   }
+  }
+ },
+ {
+  "id": "hs_change_time",
+  "agent": "home_services",
+  "turns": [
+   "the kitchen drain is clogged",
+   "not urgent",
+   "my name is Anna Kim",
+   "7 Pine Road",
+   "tomorrow morning",
+   "469 555 0144",
+   "can we change the appointment time",
+   "tomorrow afternoon",
+   "yes"
+  ],
+  "expect": {
+   "action": "completed",
+   "outcome": "booked",
+   "fields": {
+    "service": "drain cleaning",
+    "slot": "tomorrow, 1 to 4 PM",
+    "name": "Anna Kim"
+   }
+  }
+ },
+ {
+  "id": "hs_gas",
+  "agent": "home_services",
+  "turns": [
+   "I think I smell gas in the kitchen"
+  ],
+  "expect": {
+   "action": "safety"
+  }
+ },
+ {
+  "id": "hs_repeat_then_human",
+  "agent": "home_services",
+  "turns": [
+   "sorry can you repeat that",
+   "my furnace stopped, no heat",
+   "yes",
+   "Can I talk to a real person"
+  ],
+  "expect": {
+   "action": "transfer",
+   "fields": {
+    "service": "heating repair",
+    "emergency": "emergency"
+   }
+  }
+ }
+]
