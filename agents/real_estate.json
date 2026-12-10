@@ -1,0 +1,286 @@
+{
+  "id": "real_estate",
+  "agent_name": "Ava",
+  "business": "Skyline Realty",
+  "title": "Real Estate Lead Qualifier",
+  "tagline": "Answers every buyer/seller call in seconds, qualifies the lead and books the agent callback.",
+  "voice": {
+    "lang": "en-US",
+    "rate": 1.0,
+    "pitch": 1.1,
+    "twilio_voice": "Polly.Joanna-Neural"
+  },
+  "greeting": "Hi, thanks for calling Skyline Realty, this is Ava, the virtual assistant. I can get you matched with the right agent in about a minute.",
+  "slots": [
+    {
+      "key": "name",
+      "label": "name",
+      "type": "name",
+      "ask": "Can I start with your name?",
+      "reprompt": "Sorry, I didn't catch that. What's your first name?"
+    },
+    {
+      "key": "intent",
+      "label": "goal",
+      "type": "choice",
+      "ask": "Nice to meet you, {first_name}. Are you looking to buy, sell, or rent?",
+      "reprompt": "Just so I route you right: buy, sell, or rent?",
+      "options": {
+        "buy": [
+          "buy",
+          "buying",
+          "purchase",
+          "purchasing",
+          "looking for a home",
+          "looking for a house",
+          "first home"
+        ],
+        "sell": [
+          "sell",
+          "selling",
+          "list my",
+          "listing",
+          "put my house"
+        ],
+        "rent": [
+          "rent",
+          "renting",
+          "lease",
+          "leasing",
+          "apartment"
+        ]
+      },
+      "display": {
+        "buy": "buying",
+        "sell": "selling",
+        "rent": "renting"
+      }
+    },
+    {
+      "key": "area",
+      "label": "area",
+      "type": "text",
+      "ask": "Great. Which city or neighborhood are you focused on?",
+      "reprompt": "Which area should we look at?"
+    },
+    {
+      "key": "budget",
+      "label": "budget",
+      "type": "money",
+      "when": {
+        "intent": [
+          "buy",
+          "rent"
+        ]
+      },
+      "ask": "And roughly what budget are you working with?",
+      "reprompt": "A rough number is fine, for example 400 thousand, or 2000 a month."
+    },
+    {
+      "key": "price",
+      "label": "price",
+      "type": "money",
+      "when": {
+        "intent": [
+          "sell"
+        ]
+      },
+      "ask": "Do you have a rough idea what the home might be worth?",
+      "reprompt": "A ballpark is fine, for example 600 thousand."
+    },
+    {
+      "key": "timeline",
+      "label": "timeline",
+      "type": "choice",
+      "ask": "What's your timeline? Are you hoping to move as soon as possible, in the next few months, or just exploring?",
+      "reprompt": "Would you say A S A P, within 3 months, within 6 months, or just exploring?",
+      "options": {
+        "asap": [
+          "asap",
+          "a s a p",
+          "as soon as possible",
+          "right away",
+          "immediately",
+          "this month",
+          "urgent",
+          "next few weeks",
+          "couple weeks"
+        ],
+        "1-3 months": [
+          "1 to 3",
+          "one to three",
+          "next few months",
+          "couple of months",
+          "couple months",
+          "2 months",
+          "two months",
+          "3 months",
+          "three months",
+          "within 3"
+        ],
+        "3-6 months": [
+          "3 to 6",
+          "three to six",
+          "6 months",
+          "six months",
+          "half a year",
+          "later this year"
+        ],
+        "exploring": [
+          "exploring",
+          "just looking",
+          "browsing",
+          "not sure",
+          "no rush",
+          "someday",
+          "next year"
+        ]
+      },
+      "display": {
+        "asap": "as soon as possible",
+        "1-3 months": "within 3 months",
+        "3-6 months": "within 6 months",
+        "exploring": "just exploring"
+      }
+    },
+    {
+      "key": "preapproved",
+      "label": "pre-approval",
+      "type": "yesno",
+      "when": {
+        "intent": [
+          "buy"
+        ]
+      },
+      "ask": "Are you already pre-approved for a mortgage, or paying cash?",
+      "reprompt": "Is your financing sorted, yes or no?",
+      "yes_extra": [
+        "cash",
+        "paying cash",
+        "pre approved",
+        "preapproved",
+        "pre-approved",
+        "approved"
+      ],
+      "yes_label": "pre-approved or cash",
+      "no_label": "not pre-approved yet"
+    },
+    {
+      "key": "phone",
+      "label": "phone number",
+      "type": "phone",
+      "ask": "Last thing. What's the best number for the agent to call you back on?",
+      "reprompt": "Could you say the number digit by digit?"
+    }
+  ],
+  "confirm": "Let me make sure I have this right: {summary}. Is that correct?",
+  "summary_fields": [
+    "name",
+    "intent",
+    "area",
+    "budget",
+    "price",
+    "timeline",
+    "preapproved",
+    "phone"
+  ],
+  "fix_prompt": "No problem. Which detail should I fix: {labels}?",
+  "scoring": {
+    "rules": [
+      {
+        "slot": "timeline",
+        "equals": "asap",
+        "points": 40
+      },
+      {
+        "slot": "timeline",
+        "equals": "1-3 months",
+        "points": 25
+      },
+      {
+        "slot": "timeline",
+        "equals": "3-6 months",
+        "points": 10
+      },
+      {
+        "slot": "preapproved",
+        "equals": true,
+        "points": 30
+      },
+      {
+        "slot": "intent",
+        "equals": "sell",
+        "points": 30
+      },
+      {
+        "slot": "budget",
+        "gte": 300000,
+        "points": 20
+      },
+      {
+        "slot": "budget",
+        "gte": 1500,
+        "lt": 300000,
+        "points": 10
+      },
+      {
+        "slot": "price",
+        "gte": 300000,
+        "points": 15
+      }
+    ],
+    "tiers": [
+      {
+        "min": 70,
+        "tier": "hot"
+      },
+      {
+        "min": 40,
+        "tier": "warm"
+      },
+      {
+        "min": 0,
+        "tier": "cold"
+      }
+    ]
+  },
+  "outcomes": {
+    "hot": "Perfect, {first_name}. You're a priority. A senior agent will call you at {phone} within 15 minutes, and I've texted you a link to pick a viewing time.",
+    "warm": "Thanks, {first_name}. An agent will call you at {phone} today, and I'll send some listings in {area} to get you started.",
+    "cold": "Thanks, {first_name}. I'll send you our {area} market guide and new listings by text, and an agent will check in when you're ready."
+  },
+  "triggers": [
+    {
+      "id": "human",
+      "keywords": [
+        "human",
+        "real person",
+        "representative",
+        "speak to an agent",
+        "talk to an agent",
+        "operator"
+      ],
+      "say": "Of course. I'm connecting you to an agent now. Please hold.",
+      "end": true,
+      "action": "transfer"
+    },
+    {
+      "id": "goodbye",
+      "keywords": [
+        "goodbye",
+        "bye",
+        "hang up",
+        "not interested",
+        "stop calling"
+      ],
+      "say": "No problem. Thanks for calling Skyline Realty. Have a great day!",
+      "end": true,
+      "action": "hangup"
+    }
+  ],
+  "fallback_after": 2,
+  "fallback_say": "I'm having trouble with that one, so I'll note it for the agent.",
+  "outcome_rule": {
+    "type": "score"
+  }
+}

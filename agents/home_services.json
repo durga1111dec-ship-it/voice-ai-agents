@@ -1,0 +1,233 @@
+{
+  "id": "home_services",
+  "agent_name": "Max",
+  "business": "BrightFlow Plumbing & HVAC",
+  "title": "Home Services Receptionist & Booking Agent",
+  "tagline": "Picks up 24/7, spots emergencies, quotes a price range and books the technician.",
+  "voice": {
+    "lang": "en-US",
+    "rate": 1.05,
+    "pitch": 0.9,
+    "twilio_voice": "Polly.Matthew-Neural"
+  },
+  "greeting": "Thanks for calling BrightFlow Plumbing and HVAC, this is Max, the virtual receptionist. I can book a technician for you right now.",
+  "slots": [
+    {
+      "key": "service",
+      "label": "service",
+      "type": "choice",
+      "ask": "What can we help you with today?",
+      "reprompt": "Is it air conditioning, heating, plumbing, a drain, or a maintenance visit?",
+      "options": {
+        "ac_repair": [
+          "ac",
+          "a c",
+          "air conditioning",
+          "air conditioner",
+          "cooling",
+          "not cooling",
+          "warm air"
+        ],
+        "heating": [
+          "heat",
+          "heating",
+          "furnace",
+          "heater",
+          "boiler",
+          "no heat"
+        ],
+        "plumbing": [
+          "leak",
+          "leaking",
+          "pipe",
+          "burst",
+          "toilet",
+          "faucet",
+          "water heater",
+          "plumbing",
+          "flood",
+          "flooding"
+        ],
+        "drain": [
+          "drain",
+          "clog",
+          "clogged",
+          "backed up",
+          "backing up",
+          "slow drain",
+          "sewer"
+        ],
+        "maintenance": [
+          "maintenance",
+          "tune up",
+          "tune-up",
+          "service visit",
+          "inspection",
+          "check up",
+          "checkup"
+        ]
+      },
+      "display": {
+        "ac_repair": "AC repair",
+        "heating": "heating repair",
+        "plumbing": "plumbing repair",
+        "drain": "drain cleaning",
+        "maintenance": "maintenance tune-up"
+      }
+    },
+    {
+      "key": "emergency",
+      "label": "urgency",
+      "type": "yesno",
+      "ask": "Got it. Is this an emergency, like active water leaking or no heat or cooling right now?",
+      "reprompt": "Is it urgent right now, yes or no?",
+      "yes_extra": [
+        "emergency",
+        "flooding",
+        "flood",
+        "burst",
+        "everywhere",
+        "right now",
+        "urgent"
+      ],
+      "no_extra": [
+        "not urgent",
+        "can wait",
+        "no rush",
+        "whenever"
+      ],
+      "yes_label": "emergency",
+      "no_label": "not an emergency"
+    },
+    {
+      "key": "name",
+      "label": "name",
+      "type": "name",
+      "ask": "Okay. Can I get your name?",
+      "reprompt": "Sorry, what's your name?"
+    },
+    {
+      "key": "address",
+      "label": "address",
+      "type": "text",
+      "ask": "Thanks, {first_name}. What's the service address?",
+      "reprompt": "What's the street address for the visit?"
+    },
+    {
+      "key": "slot",
+      "label": "appointment time",
+      "type": "choice",
+      "when": {
+        "emergency": [
+          false
+        ]
+      },
+      "ask": "I have tomorrow morning, tomorrow afternoon, or Friday morning available. Which works best?",
+      "reprompt": "Would tomorrow morning, tomorrow afternoon, or Friday morning work?",
+      "options": {
+        "tomorrow, 8 to 11 AM": [
+          "tomorrow morning",
+          "tomorrow am",
+          "first one",
+          "first option",
+          "morning tomorrow"
+        ],
+        "tomorrow, 1 to 4 PM": [
+          "tomorrow afternoon",
+          "tomorrow pm",
+          "second one",
+          "second option",
+          "afternoon"
+        ],
+        "Friday, 8 to 11 AM": [
+          "friday",
+          "third one",
+          "third option",
+          "last one"
+        ]
+      },
+      "fix_ask": "Which time works better: tomorrow morning, tomorrow afternoon, or Friday morning?"
+    },
+    {
+      "key": "phone",
+      "label": "phone number",
+      "type": "phone",
+      "ask": "And the best callback number in case the technician is running early?",
+      "reprompt": "Could you say the number digit by digit?"
+    }
+  ],
+  "confirm": "Let me confirm: {summary}. Is that right?",
+  "summary_fields": [
+    "name",
+    "service",
+    "emergency",
+    "address",
+    "slot",
+    "phone"
+  ],
+  "fix_prompt": "Sure. Which detail should I change: {labels}?",
+  "pricing": {
+    "ac_repair": "89 dollar diagnostic, most repairs between 150 and 650 dollars",
+    "heating": "89 dollar diagnostic, most repairs between 150 and 700 dollars",
+    "plumbing": "most leak and fixture repairs between 120 and 450 dollars",
+    "drain": "most drain clears between 99 and 299 dollars",
+    "maintenance": "a flat 129 dollar tune-up"
+  },
+  "outcomes": {
+    "emergency": "Okay {first_name}, I've flagged this as an emergency. A technician is being dispatched to {address} and will call you at {phone} within 30 minutes. Pricing is {price}, plus a 79 dollar after-hours fee if applicable. If water is leaking, shut off the main valve if you can do so safely.",
+    "booked": "You're all set, {first_name}. A technician will be at {address} on {slot}. Pricing is {price}. You'll get a text confirmation at {phone}."
+  },
+  "triggers": [
+    {
+      "id": "gas",
+      "keywords": [
+        "smell gas",
+        "gas smell",
+        "gas leak",
+        "smells like gas",
+        "carbon monoxide",
+        "co alarm"
+      ],
+      "say": "That could be dangerous. Please leave the house now, don't use light switches, and call 911 or your gas company from outside. We'll follow up once you're safe.",
+      "end": true,
+      "action": "safety"
+    },
+    {
+      "id": "human",
+      "keywords": [
+        "human",
+        "real person",
+        "representative",
+        "operator",
+        "speak to someone",
+        "talk to someone"
+      ],
+      "say": "Sure, connecting you to our dispatcher now.",
+      "end": true,
+      "action": "transfer"
+    },
+    {
+      "id": "goodbye",
+      "keywords": [
+        "goodbye",
+        "bye",
+        "hang up",
+        "never mind",
+        "nevermind"
+      ],
+      "say": "No problem. Thanks for calling BrightFlow. Take care!",
+      "end": true,
+      "action": "hangup"
+    }
+  ],
+  "fallback_after": 2,
+  "fallback_say": "I'll note that for the technician.",
+  "outcome_rule": {
+    "type": "slot",
+    "slot": "emergency",
+    "map": {
+      "true": "emergency",
+      "false": "booked"
+    }
+  }
+}
